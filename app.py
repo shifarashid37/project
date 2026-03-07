@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, jsonify
 import math
 
-app = Flask(__name__)
+# create Flask app with explicit folder paths (defaults already match project structure)
+app = Flask(__name__, static_folder="static", template_folder="templates")
 
 @app.route("/")
 def home():
@@ -27,4 +28,5 @@ def calculate():
         return jsonify({"error": "Invalid Expression"}), 400
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # local development server
+    app.run(debug=True, host="0.0.0.0", port=5000)
